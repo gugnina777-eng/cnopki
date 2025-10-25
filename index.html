@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Рандомные кнопки</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        
+        .info {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            color: #555;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .reset-btn {
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .reset-btn:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Рандомные кнопки</h1>
+        <div class="controls">
+            <button class="reset-btn" onclick="resetButtons()">Создать новые кнопки</button>
+        </div>
+        <div class="info">
+            <p>Количество кнопок: <span id="count">0</span></p>
+            <p>Осталось кнопок: <span id="remaining">0</span></p>
+        </div>
+        <div class="buttons-container" id="buttonsContainer"></div>
+    </div>
+
+    <script>
+        // Функция для генерации случайного числа в заданном диапазоне
+        function getRandomNumber(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        
+        // Функция для генерации случайного цвета
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+        
+        // Функция для создания кнопок
+        function createButtons() {
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            buttonsContainer.innerHTML = '';
+            
+            // Генерируем случайное количество кнопок от 1 до 1000
+            const buttonCount = getRandomNumber(1, 1000);
+            
+            // Обновляем счетчики
+            document.getElementById('count').textContent = buttonCount;
+            document.getElementById('remaining').textContent = buttonCount;
+            
+            // Создаем кнопки
+            for (let i = 1; i <= buttonCount; i++) {
+                const button = document.createElement('button');
+                button.className = 'button';
+                button.textContent = `Кнопка ${i}`;
+                
+                // Добавляем обработчик события для кнопки
+                button.addEventListener('click', function() {
+                    // Удаляем кнопку
+                    this.remove();
+                    
+                    // Меняем цвет фона
+                    document.body.style.backgroundColor = getRandomColor();
+                    
+                    // Обновляем счетчик оставшихся кнопок
+                    const remaining = document.getElementById('remaining');
+                    remaining.textContent = parseInt(remaining.textContent) - 1;
+                });
+                
+                buttonsContainer.appendChild(button);
+            }
+        }
+        
+        // Функция для сброса и создания новых кнопок
+        function resetButtons() {
+            createButtons();
+            document.body.style.backgroundColor = '#f0f0f0';
+        }
+        
+        // Создаем кнопки при загрузке страницы
+        window.onload = createButtons;
+    </script>
+</body>
+</html>
